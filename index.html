@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>4x5 Random + Tính điểm</title>
+<style>
+    body {
+        background:#000;
+        color:#fff;
+        font-family:Arial;
+        text-align:center;
+    }
+    .grid {
+        display:grid;
+        grid-template-columns:repeat(5,70px);
+        gap:10px;
+        justify-content:center;
+        margin-top:20px;
+    }
+    .cell {
+        width:70px;
+        height:70px;
+        background:#222;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:25px;
+        border-radius:8px;
+        transition:0.25s;
+    }
+    #scoreBox {
+        margin-top:25px;
+        font-size:28px;
+        color:#0ff;
+    }
+    button {
+        margin-top:25px;
+        padding:10px 20px;
+        font-size:20px;
+        border:none;
+        background:#0ff;
+        border-radius:8px;
+    }
+</style>
+</head>
+<body>
+
+<h2>4x5 Random</h2>
+
+<div class="grid" id="grid"></div>
+
+<button onclick="randomAll()">Random</button>
+
+<div id="scoreBox">Điểm: 0</div>
+
+<script>
+let totalScore = 0;
+let multiplier = 1;
+
+function rand() {
+    return Math.floor(Math.random()*100);
+}
+
+function randomAll() {
+    const g = document.getElementById("grid");
+    g.innerHTML = "";
+    let numbers = [];
+
+    for (let i=0;i<20;i++){
+        let v = rand();
+        numbers.push(v);
+
+        let c = document.createElement("div");
+        c.className = "cell";
+        c.innerText = v;
+        g.appendChild(c);
+    }
+
+    calcScore(numbers);
+}
+
+function calcScore(arr){
+    let scoreAdd = 0;
+
+    // 3 số lẻ sát nhau
+    for (let i=0;i<18;i++){
+        if (arr[i]%2===1 && arr[i+1]%2===1 && arr[i+2]%2===1){
+            scoreAdd += 10;
+        }
+    }
+
+    // 3 số chẵn sát nhau
+    for (let i=0;i<18;i++){
+        if (arr[i]%2===0 && arr[i+1]%2===0 && arr[i+2]%2===0){
+            scoreAdd += 10;
+        }
+    }
+
+    if (scoreAdd>0){
+        totalScore += scoreAdd * multiplier;
+        multiplier += 0.5;
+    }
+
+    document.getElementById("scoreBox").innerText = "Điểm: " + totalScore;
+}
+
+</script>
+
+</body>
+</html>
